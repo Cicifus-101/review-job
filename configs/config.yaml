@@ -1,0 +1,24 @@
+server:
+  http:
+    addr: 0.0.0.0:8082
+    timeout: 1s
+  grpc:
+    addr: 0.0.0.0:9092
+    timeout: 1s
+data:
+  database:
+    driver: mysql
+    source: root:1256@tcp(127.0.0.1:3306)/store_comment?parseTime=True&loc=Local
+  redis:
+    addr: 10.44.221.64:6379
+    read_timeout: 0.2s
+    write_timeout: 0.2s
+kafka:
+  brokers:
+    - "127.0.0.1:9092"
+  group_id: "review-job"
+  topic: "review-service"
+elasticsearch:
+  addresses:
+    - "http://localhost:8200"
+  index: "review"
